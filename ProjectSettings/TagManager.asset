@@ -41,10 +41,10 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: 
+  - name: Skybox
     uniqueID: 4040692433
     locked: 0
-  - name: 
+  - name: "\u041C\u043E\u0441\u0442"
     uniqueID: 688513059
     locked: 0
   - name: 
@@ -77,13 +77,13 @@ TagManager:
   - name: 
     uniqueID: 99238901
     locked: 0
-  - name: 
+  - name: "\u043B\u043E\u043A\u0430\u0446\u0438\u044F \u043D\u0438\u0436\u0435 \u0438\u0433\u0440\u043E\u043A\u0430"
     uniqueID: 1511041885
     locked: 0
-  - name: Cat tail back
+  - name: Cat tail base
     uniqueID: 2912481037
     locked: 0
-  - name: Cat tail base
+  - name: "Cat tail \u043F\u0440\u044F\u0434\u0438"
     uniqueID: 3301749067
     locked: 0
   - name: Cat base
@@ -95,8 +95,12 @@ TagManager:
   - name: Cat paws
     uniqueID: 2493788843
     locked: 0
-  - name: 
+  - name: "\u0432\u0435\u0440\u0445\u043D\u0438\u0435 \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u044B
+      \u043B\u043E\u043A\u0438"
     uniqueID: 3938479391
+    locked: 0
+  - name: "\u0441\u0443\u043F\u0435\u0440 \u0432\u0435\u0440\u0445\u043D\u0438\u0435"
+    uniqueID: 2479224101
     locked: 0
   m_RenderingLayers:
   - Default
