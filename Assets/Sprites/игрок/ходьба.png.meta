@@ -112,12 +112,12 @@ TextureImporter:
       name: "\u0445\u043E\u0434\u044C\u0431\u0430_0"
       rect:
         serializedVersion: 2
-        x: 29
-        y: 239
-        width: 183
-        height: 126
+        x: 0
+        y: 240
+        width: 240
+        height: 240
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -134,12 +134,12 @@ TextureImporter:
       name: "\u0445\u043E\u0434\u044C\u0431\u0430_1"
       rect:
         serializedVersion: 2
-        x: 268
-        y: 239
-        width: 185
-        height: 126
+        x: 240
+        y: 240
+        width: 240
+        height: 240
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -156,12 +156,12 @@ TextureImporter:
       name: "\u0445\u043E\u0434\u044C\u0431\u0430_2"
       rect:
         serializedVersion: 2
-        x: 27
+        x: 0
         y: 0
-        width: 191
-        height: 127
+        width: 240
+        height: 240
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -178,12 +178,12 @@ TextureImporter:
       name: "\u0445\u043E\u0434\u044C\u0431\u0430_3"
       rect:
         serializedVersion: 2
-        x: 269
+        x: 240
         y: 0
-        width: 182
-        height: 123
+        width: 240
+        height: 240
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -200,7 +200,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 110fc994dfcf07b45a1de5d43f5587a8
     internalID: 0
     vertices: []
     indices: 
@@ -208,7 +208,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":2.0,"y":2.0},"gridSpriteSize":{"x":240.0,"y":240.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       "\u0445\u043E\u0434\u044C\u0431\u0430_0": 2015570730205333820
       "\u0445\u043E\u0434\u044C\u0431\u0430_1": 3989294355632773896
