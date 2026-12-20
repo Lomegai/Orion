@@ -41,6 +41,63 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: 
+    uniqueID: 4040692433
+    locked: 0
+  - name: 
+    uniqueID: 688513059
+    locked: 0
+  - name: 
+    uniqueID: 256986821
+    locked: 0
+  - name: 
+    uniqueID: 115692685
+    locked: 0
+  - name: 
+    uniqueID: 1063262083
+    locked: 0
+  - name: 
+    uniqueID: 3475833563
+    locked: 0
+  - name: 
+    uniqueID: 1375037321
+    locked: 0
+  - name: 
+    uniqueID: 699547355
+    locked: 0
+  - name: 
+    uniqueID: 510344829
+    locked: 0
+  - name: 
+    uniqueID: 4199514449
+    locked: 0
+  - name: 
+    uniqueID: 1293754257
+    locked: 0
+  - name: 
+    uniqueID: 99238901
+    locked: 0
+  - name: 
+    uniqueID: 1511041885
+    locked: 0
+  - name: Cat tail back
+    uniqueID: 2912481037
+    locked: 0
+  - name: Cat tail base
+    uniqueID: 3301749067
+    locked: 0
+  - name: Cat base
+    uniqueID: 2220776667
+    locked: 0
+  - name: Climable
+    uniqueID: 2915466435
+    locked: 0
+  - name: Cat paws
+    uniqueID: 2493788843
+    locked: 0
+  - name: 
+    uniqueID: 3938479391
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []
