@@ -265,13 +265,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 30819458}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.791, y: -3.059, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -2.52747, y: -3.49066, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 517611764}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1989130005}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &33295923
 GameObject:
@@ -839,7 +839,7 @@ GameObject:
   m_Component:
   - component: {fileID: 175116845}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: Visuals
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -860,6 +860,7 @@ Transform:
   m_Children:
   - {fileID: 487348992}
   - {fileID: 603249536}
+  - {fileID: 1989130005}
   m_Father: {fileID: 168959370}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &212467228
@@ -2710,7 +2711,7 @@ GameObject:
   - component: {fileID: 487348994}
   - component: {fileID: 487348993}
   m_Layer: 0
-  m_Name: Visuals
+  m_Name: Base
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3524,7 +3525,7 @@ GameObject:
   - component: {fileID: 603249538}
   - component: {fileID: 603249537}
   m_Layer: 0
-  m_Name: Visuals paws
+  m_Name: Paws
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10837,6 +10838,38 @@ Transform:
   - {fileID: 1082426974}
   m_Father: {fileID: 517611764}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0.595}
+--- !u!1 &1989130004
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1989130005}
+  m_Layer: 0
+  m_Name: Tail
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1989130005
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1989130004}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 30819462}
+  m_Father: {fileID: 175116845}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2006491969
 GameObject:
   m_ObjectHideFlags: 0
@@ -11404,5 +11437,4 @@ SceneRoots:
   - {fileID: 519420032}
   - {fileID: 35550753}
   - {fileID: 608508689}
-  - {fileID: 30819462}
   - {fileID: 168959370}
