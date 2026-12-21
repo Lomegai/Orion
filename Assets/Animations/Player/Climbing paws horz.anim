@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Climbing paws  horz
+  m_Name: Climbing paws horz
   serializedVersion: 7
   m_Legacy: 0
   m_Compressed: 0
@@ -21,9 +21,9 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: -3965536643651422715, guid: 893950080b0259f46b7fc5dc2b3f0e9b, type: 3}
+      value: {fileID: -2149833655433237051, guid: d37d2553dfdc33c48a6603138a6cfdc9, type: 3}
     - time: 0.083333336
-      value: {fileID: 464883473232420826, guid: 893950080b0259f46b7fc5dc2b3f0e9b, type: 3}
+      value: {fileID: 2179379991542334350, guid: d37d2553dfdc33c48a6603138a6cfdc9, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -46,8 +46,8 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: -3965536643651422715, guid: 893950080b0259f46b7fc5dc2b3f0e9b, type: 3}
-    - {fileID: 464883473232420826, guid: 893950080b0259f46b7fc5dc2b3f0e9b, type: 3}
+    - {fileID: -2149833655433237051, guid: d37d2553dfdc33c48a6603138a6cfdc9, type: 3}
+    - {fileID: 2179379991542334350, guid: d37d2553dfdc33c48a6603138a6cfdc9, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
