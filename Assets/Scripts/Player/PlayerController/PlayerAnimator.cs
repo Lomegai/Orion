@@ -13,6 +13,17 @@ namespace Game.Player
         private static readonly int JumpId = Animator.StringToHash("Jump");
         private static readonly int DetachId = Animator.StringToHash("Detach");
 
+        [Header("Debug")]
+        [SerializeField] private string currentState;
+        [SerializeField] private bool isGrounded;
+        [SerializeField] private bool isClimbingX;
+        [SerializeField] private bool isClimbingY;
+        [SerializeField] private bool isOnClimable;
+        [SerializeField] private float speedX;
+        [SerializeField] private float speedY;
+        [SerializeField] private int jumpCount;
+        [SerializeField] private int detachCount;
+
         [SerializeField] private PlayerController controller;
         [SerializeField] private Animator animator;
 
@@ -42,6 +53,16 @@ namespace Game.Player
             animator.SetBool(IsOnClimableId, state.IsOnClimbableTop);
             animator.SetFloat(SpeedXId, Mathf.Abs(velocity.x));
             animator.SetFloat(SpeedYId, velocity.y);
+
+            //для дебагов
+            currentState = state.GetType().Name;
+            isGrounded = state.IsGrounded;
+            isClimbingX = state.IsClimbingX;
+            isClimbingY = state.IsClimbingY;
+            isOnClimable = state.IsOnClimbableTop;
+            speedX = Mathf.Abs(velocity.x);
+            speedY = velocity.y;
+
             UpdateFacing(state);
         }
 

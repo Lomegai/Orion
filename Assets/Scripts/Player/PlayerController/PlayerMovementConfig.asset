@@ -40,8 +40,8 @@ MonoBehaviour:
   dropHopSpeed: 5
   solidLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   climbableLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   groundCheckDistance: 0.08

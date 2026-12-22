@@ -160,13 +160,20 @@ public class TailBones : MonoBehaviour
     void Apply()
     {
         int n = pos.Length;
+        bool mirrored = anchor.right.x < 0f;
+
         for (int i = 0; i < n; i++)
         {
             Vector2 d = i < n - 1 ? pos[i + 1] - pos[i] : pos[i] - pos[i - 1];
-            float angle = Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg + angleOffset[i];
+            float direction = Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg;
+
+            Quaternion rotation = mirrored
+                ? Quaternion.Euler(0f, 180f, 180f - direction + angleOffset[i])
+                : Quaternion.Euler(0f, 0f, direction + angleOffset[i]);
+
             bones[i].SetPositionAndRotation(
                 new Vector3(pos[i].x, pos[i].y, bones[i].position.z),
-                Quaternion.Euler(0f, 0f, angle));
+                rotation);  
         }
     }
 }
