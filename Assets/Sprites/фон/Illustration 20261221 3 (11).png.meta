@@ -1,13 +1,10 @@
 fileFormatVersion: 2
-guid: 616293efe88f22b42b8a6e87d23e3651
+guid: baa204c07629dc545b16413620f56d12
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4724831300330546933
-    second: Illustration 20261221 3_0
-  - first:
-      213: -1489388989729649857
-    second: Illustration 20261221 3_1
+      213: 1174540289598891591
+    second: Illustration 20261221 3 (11)_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -40,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -49,9 +46,9 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -103,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Illustration 20261221 3_0
+      name: Illustration 20261221 3 (11)_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
+        y: 3
         width: 2048
-        height: 1008
+        height: 1021
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -118,30 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b09962037f60e6eb0800000000000000
-      internalID: -4724831300330546933
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Illustration 20261221 3_1
-      rect:
-        serializedVersion: 2
-        x: 723
-        y: 853
-        width: 161
-        height: 171
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f3b49ceda90a45be0800000000000000
-      internalID: -1489388989729649857
+      spriteID: 7462def9b2ecc4010800000000000000
+      internalID: 1174540289598891591
       vertices: []
       indices: 
       edges: []
@@ -150,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -160,8 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Illustration 20261221 3_0: -4724831300330546933
-      Illustration 20261221 3_1: -1489388989729649857
+      Illustration 20261221 3 (11)_0: 1174540289598891591
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
