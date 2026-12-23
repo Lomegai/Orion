@@ -10,7 +10,10 @@ namespace Game.Player
         private InputAction jumpAction;
         private bool jumpQueued;
         private float jumpBufferTimer;
+        private InputAction downAction;
+        private bool downQueued;
 
+        public bool DownPressed { get; private set; }
         public float Horizontal => horizontalAction.ReadValue<float>();
         public float Vertical => verticalAction.ReadValue<float>();
         public bool JumpHeld => jumpAction.IsPressed();
@@ -21,6 +24,7 @@ namespace Game.Player
             horizontalAction = CreateAxis("Horizontal", "<Keyboard>/a", "<Keyboard>/d");
             verticalAction = CreateAxis("Vertical", "<Keyboard>/s", "<Keyboard>/w");
             jumpAction = new InputAction("Jump", InputActionType.Button, "<Keyboard>/space");
+            downAction = new InputAction("Down", InputActionType.Button, "<Keyboard>/s");
         }
 
         private void OnEnable()
@@ -28,6 +32,7 @@ namespace Game.Player
             horizontalAction.Enable();
             verticalAction.Enable();
             jumpAction.Enable();
+            downAction.Enable();
         }
 
         private void OnDisable()
@@ -36,6 +41,7 @@ namespace Game.Player
             verticalAction.Disable();
             jumpAction.Disable();
             ConsumeJump();
+            downAction.Disable();
         }
 
         private void OnDestroy()
@@ -43,16 +49,22 @@ namespace Game.Player
             horizontalAction.Dispose();
             verticalAction.Dispose();
             jumpAction.Dispose();
+            downAction.Disable();
         }
 
         private void Update()
         {
             if (jumpAction.WasPressedThisFrame())
                 jumpQueued = true;
+            if (downAction.WasPressedThisFrame())
+                downQueued = true;
         }
 
         public void Tick(float deltaTime, float bufferTime)
         {
+            DownPressed = downQueued;
+            downQueued = false;
+
             if (jumpQueued)
             {
                 jumpQueued = false;

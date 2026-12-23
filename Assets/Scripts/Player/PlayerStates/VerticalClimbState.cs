@@ -4,23 +4,20 @@ namespace Game.Player
 {
     public class VerticalClimbState : ClimbState
     {
-        private float bottomEdgeTimer;
-
         public VerticalClimbState(PlayerContext context) : base(context)
         {
         }
 
         public override bool IsClimbingY => true;
 
-        public override void Enter()
-        {
-            base.Enter();
-            bottomEdgeTimer = 0f;
-        }
-
         public override void FixedTick(float deltaTime)
         {
             if (TryLeaveByJump())
+                return;
+
+            var horizontal = Context.Input.Horizontal;
+
+            if (!Mathf.Approximately(horizontal, 0f) && TryTransfer(new Vector2(horizontal, 0f)))
                 return;
 
             var config = Context.Config;
@@ -41,6 +38,7 @@ namespace Game.Player
                 return;
             }
 
+            /*
             if (input < 0f && grip.y <= rope.Bottom + EdgeEpsilon)
             {
                 bottomEdgeTimer += deltaTime;
@@ -54,6 +52,14 @@ namespace Game.Player
             else
             {
                 bottomEdgeTimer = 0f;
+            }*/
+
+
+            //new
+            if (Context.Input.DownPressed && grip.y <= rope.Bottom + EdgeEpsilon)
+            {
+                Context.Detach(Context.Air, Vector2.down * config.slideDownSpeed);
+                return;
             }
 
             var speed = 0f;

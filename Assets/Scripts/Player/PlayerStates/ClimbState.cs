@@ -17,6 +17,15 @@ namespace Game.Player
             Context.Motor.Velocity = Vector2.zero;
         }
 
+        protected bool TryTransfer(Vector2 direction)
+        {
+            if (!Context.Sensors.TryFindCrossing(Context.CurrentClimbable, direction, out var next))
+                return false;
+
+            Context.SwitchClimbable(next);
+            return true;
+        }
+
         protected bool TryLeaveByJump()
         {
             if (!Context.Input.HasBufferedJump)

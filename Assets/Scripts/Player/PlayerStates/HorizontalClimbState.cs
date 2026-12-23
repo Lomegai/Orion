@@ -15,6 +15,20 @@ namespace Game.Player
             if (TryLeaveByJump())
                 return;
 
+            var vertical = Context.Input.Vertical;
+
+            if (Mathf.Approximately(Context.Input.Horizontal, 0f) && !Mathf.Approximately(vertical, 0f)
+                && TryTransfer(new Vector2(0f, vertical)))
+                return;
+
+            if (Context.Input.DownPressed)
+            {
+                if (!TryTransfer(Vector2.down))
+                    Context.Detach(Context.Air, Vector2.down * Context.Config.dropHopSpeed);
+
+                return;
+            }
+
             var rope = Context.CurrentClimbable;
             var grip = Context.Sensors.GripPoint;
             var speed = Context.Input.Horizontal * Context.Config.horizontalClimbSpeed;

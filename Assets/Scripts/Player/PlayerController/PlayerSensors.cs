@@ -72,6 +72,44 @@ namespace Game.Player
             return false;
         }
 
+        public bool TryFindCrossing(Climbable current, Vector2 direction, out Climbable result)
+        {
+            result = null;
+            var filter = CreateFilter(config.climbableLayers, true);
+            var bounds = motor.Bounds;
+            var count = Physics2D.OverlapBox(bounds.center, bounds.size, 0f, filter, overlaps);
+            var grip = GripPoint;
+            var wantsVertical = direction.y != 0f;
+
+            for (var i = 0; i < count; i++)
+            {
+                if (!overlaps[i].TryGetComponent(out Climbable candidate) || candidate == current)
+                    continue;
+
+                if (candidate.IsVertical != wantsVertical || !CanReach(candidate, grip) || !HasRoom(candidate, grip, direction))
+                    continue;
+
+                result = candidate;
+                return true;
+            }
+
+            return false;
+        }
+
+        private bool HasRoom(Climbable climbable, Vector2 grip, Vector2 direction)
+        {
+            if (direction.x > 0f)
+                return climbable.Right > grip.x + Skin;
+
+            if (direction.x < 0f)
+                return climbable.Left < grip.x - Skin;
+
+            if (direction.y > 0f)
+                return climbable.Top > grip.y + Skin || climbable.AllowStandingOnTop;
+
+            return climbable.Bottom < grip.y - Skin;
+        }
+
         public bool TryFindClimbable(Climbable ignored, out Climbable result)
         {
             result = null;

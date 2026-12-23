@@ -54,6 +54,14 @@ namespace Game.Player
 
         public bool TryGrab()
         {
+            if (Input.Vertical > 0f)
+            {
+                var bounds = Motor.Bounds;
+
+                foreach (var hit in Physics2D.OverlapBoxAll(bounds.center, bounds.size, 0f))
+                    Debug.Log($"{hit.name} | layer: {LayerMask.LayerToName(hit.gameObject.layer)} | climbable: {hit.TryGetComponent(out Game.Climbing.Climbable _)} | grip: {Sensors.GripPoint.y} | rope: {hit.bounds.min.y}..{hit.bounds.max.y} | mask: {(Config.climbableLayers.value & (1 << hit.gameObject.layer)) != 0}");
+            }
+
             if (Input.Vertical <= 0f)
                 return false;
 
@@ -68,6 +76,12 @@ namespace Game.Player
             CanCutJump = false;
             StateMachine.ChangeState(climbable.IsVertical ? VerticalClimb : (PlayerState)HorizontalClimb);
             return true;
+        }
+
+        public void SwitchClimbable(Climbable next)
+        {
+            CurrentClimbable = next;
+            StateMachine.ChangeState(next.IsVertical ? VerticalClimb : (PlayerState)HorizontalClimb);
         }
 
         public void Jump(Vector2 velocity)
