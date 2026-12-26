@@ -371,7 +371,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TailBones
   anchor: {fileID: 397418877}
-  boneNamePrefix: bone
   bones:
   - {fileID: 517611764}
   - {fileID: 1984871553}
@@ -380,17 +379,26 @@ MonoBehaviour:
   - {fileID: 557756158}
   - {fileID: 1764263656}
   - {fileID: 730527298}
-  gravity: {x: 0, y: -8}
-  damping: 0.97
-  stiffness: 0.15
+  facingSprite: {fileID: 0}
+  invertFacing: 0
   restDirection: {x: 1, y: 0}
-  windInfluence: 1
+  droopPerBone: 6
+  gravity: {x: 0, y: -19.74}
+  damping: 0.845
+  stiffness: 0.011
+  maxRootBend: 50
+  maxBend: 30
+  windDirection: {x: 1, y: 0}
+  windStrength: 0
+  windGustiness: 0
+  windSpeed: 0
+  windInfluence: 0
   collisionMask:
     serializedVersion: 2
-    m_Bits: 0
-  collisionRadius: 0.1
-  friction: 0.3
-  iterations: 2
+    m_Bits: 8
+  collisionRadius: 0.15
+  friction: 0.1
+  iterations: 4
 --- !u!114 &30819460
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6238,7 +6246,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
@@ -7545,8 +7553,8 @@ MonoBehaviour:
   spriteAxis: {x: 0, y: -1}
   gravity: {x: 0, y: -8}
   damping: 0.95
-  stiffness: 0.1
-  windInfluence: 1
+  stiffness: 0.5
+  windInfluence: 1.5
 --- !u!212 &318708343
 SpriteRenderer:
   serializedVersion: 2
@@ -9427,7 +9435,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.12, y: 10.8, z: -10}
+  m_LocalPosition: {x: 0, y: 0, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -9442,7 +9450,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 519420028}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f628a973f2f3f284a9326e00823aeb36, type: 3}
   m_Name: 
@@ -14511,7 +14519,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1082426973}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: -0.021446887, w: 0.99977}
+  m_LocalRotation: {x: -0, y: -0, z: -0.014755182, w: 0.9998912}
   m_LocalPosition: {x: 0.43125245, y: -0.000000011611958, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -14519,7 +14527,7 @@ Transform:
   - {fileID: 1309889199}
   - {fileID: 437145173}
   m_Father: {fileID: 1984871553}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -1.691}
 --- !u!1 &1085775873
 GameObject:
   m_ObjectHideFlags: 0
@@ -14901,7 +14909,7 @@ Transform:
   m_GameObject: {fileID: 1145352483}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.0021, y: -0.13, z: 0}
+  m_LocalPosition: {x: -0.0021, y: -0.105, z: 0}
   m_LocalScale: {x: 0.038461536, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16962,9 +16970,9 @@ MonoBehaviour:
   length: 0.4
   spriteAxis: {x: 0, y: -1}
   gravity: {x: 0, y: -8}
-  damping: 0.95
-  stiffness: 0.1
-  windInfluence: 1
+  damping: 0.8985
+  stiffness: 0.5
+  windInfluence: 0
 --- !u!212 &1309889201
 SpriteRenderer:
   serializedVersion: 2
@@ -18190,8 +18198,8 @@ MonoBehaviour:
   spriteAxis: {x: 0, y: -1}
   gravity: {x: 0, y: -8}
   damping: 0.95
-  stiffness: 0.1
-  windInfluence: 1
+  stiffness: 0.5
+  windInfluence: 1.5
 --- !u!212 &1568308328
 SpriteRenderer:
   serializedVersion: 2
@@ -20739,8 +20747,8 @@ MonoBehaviour:
   spriteAxis: {x: 0, y: -1}
   gravity: {x: 0, y: -8}
   damping: 0.95
-  stiffness: 0.1
-  windInfluence: 1
+  stiffness: 0.5
+  windInfluence: 1.5
 --- !u!212 &1883817622
 SpriteRenderer:
   serializedVersion: 2
