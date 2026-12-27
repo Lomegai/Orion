@@ -8,7 +8,7 @@ public class TailStrand : MonoBehaviour
     [SerializeField] Vector2 gravity = new Vector2(0f, -8f);
     [SerializeField, Range(0.8f, 1f)] float damping = 0.92f;
     [SerializeField, Range(0f, 1f)] float stiffness = 0.05f;
-    [SerializeField] float windInfluence = 1.5f;
+    [SerializeField] float maxAngle = 50f;
 
     TailBones tail;
     Transform par;
@@ -40,9 +40,15 @@ public class TailStrand : MonoBehaviour
         prevTip.x = 2f * anchorX - prevTip.x;
     }
 
+    static Vector2 Rotate(Vector2 v, float deg)
+    {
+        float r = deg * Mathf.Deg2Rad, c = Mathf.Cos(r), s = Mathf.Sin(r);
+        return new Vector2(v.x * c - v.y * s, v.x * s + v.y * c);
+    }
+
     void LateUpdate()
     {
-        if (Time.deltaTime <= 0f) return;
+        if (par == null || Time.deltaTime <= 0f) return;
         float dt = Mathf.Clamp(Time.deltaTime, 0.0001f, 1f / 30f);
 
         Vector2 root = transform.position;
@@ -52,14 +58,17 @@ public class TailStrand : MonoBehaviour
         float stiff = 1f - Mathf.Pow(1f - stiffness, dt * 60f);
 
         Vector2 vel = (tip - prevTip) * (damp * dt / lastDt);
-        Vector2 wind = tail != null ? tail.WindAt(tip) * windInfluence : Vector2.zero;
         prevTip = tip;
-        tip += vel + (gravity + wind) * dt * dt;
+        tip += vel + gravity * dt * dt;
         tip += (root + restDir * length - tip) * stiff;
 
         Vector2 d = tip - root;
         float dist = d.magnitude;
-        tip = dist > 0.0001f ? root + d / dist * length : root + restDir * length;
+        Vector2 dir = dist > 0.0001f ? d / dist : restDir;
+        float dev = Mathf.Clamp(Vector2.SignedAngle(restDir, dir), -maxAngle, maxAngle);
+        dir = Rotate(restDir, dev);
+        tip = root + dir * length;
+        d = tip - root;
 
         Vector2 ld = par.InverseTransformVector(d).normalized;
         float angle = Mathf.Atan2(ld.y, ld.x) * Mathf.Rad2Deg

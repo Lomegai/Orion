@@ -10,8 +10,9 @@ public class TailBones : MonoBehaviour
     [SerializeField] Transform[] bones;      // от корня к кончику, каждая кость дочерняя предыдущей
 
     [Header("Направление персонажа")]
-    [SerializeField] SpriteRenderer facingSprite;   // если герой разворачивается через Flip X
+    [SerializeField] SpriteRenderer facingSprite;   // оставьте пустым
     [SerializeField] bool invertFacing;
+    [SerializeField] bool robustFacing = true;      // не реагирует на повороты костей в анимации
 
     [Header("Поза покоя (герой смотрит вправо)")]
     [SerializeField] Vector2 restDirection = new Vector2(-1f, -0.2f);
@@ -26,12 +27,19 @@ public class TailBones : MonoBehaviour
     [SerializeField] float maxRootBend = 50f;
     [SerializeField] float maxBend = 30f;
 
-    [Header("Ветер")]
-    [SerializeField] Vector2 windDirection = Vector2.right;
-    [SerializeField] float windStrength = 1.5f;      // для сравнения: гравитация 8
-    [SerializeField, Range(0f, 1f)] float windGustiness = 0.7f;
-    [SerializeField] float windSpeed = 0.4f;
-    [SerializeField] float windInfluence = 1f;       // чувствительность самого хвоста, 0 = не реагирует
+    [Header("Висит без земли (над пропастью, на лазании)")]
+    [SerializeField] bool useHangPose = true;
+    [SerializeField] float groundCheckDistance = 0.9f;   // луч вниз от якоря, виден линией в Scene
+    [SerializeField] float hangMaxSpeed = 2f;            // быстрее этого (прыжок, падение) хвост не считает, что герой висит
+    [SerializeField] float hangDelay = 0.3f;             // сколько секунд герой должен «висеть», прежде чем хвост опустится
+    [SerializeField] float hangBlendTime = 0.4f;         // за сколько секунд поза меняется
+    [SerializeField, Range(1f, 8f)] float returnBoost = 4f;  // ускорение тяги к позе при смене позы
+
+    [Header("Против кульбитов (включайте по необходимости)")]
+    [SerializeField] bool limitDeviation = false;
+    [SerializeField] float maxDeviation = 100f;   // насколько сегмент может уйти от своей позы покоя
+    [SerializeField] bool limitSpeed = false;
+    [SerializeField] float maxSpeed = 14f;        // потолок скорости точек, юнитов в секунду
 
     [Header("Коллизии")]
     [SerializeField] LayerMask collisionMask;
@@ -39,12 +47,20 @@ public class TailBones : MonoBehaviour
     [SerializeField, Range(0f, 1f)] float friction = 0.1f;
     [SerializeField, Range(1, 4)] int iterations = 3;
 
+    [Header("Отладка (только смотреть)")]
+    [SerializeField] float currentFacing;
+    [SerializeField] bool isGrounded;
+    [SerializeField] float anchorSpeed;
+    [SerializeField, Range(0f, 1f)] float hangBlend;   // 0 = обычная поза, 1 = висит вертикально
+
     public event Action<float> Flipped;   // передаёт X якоря, вокруг которого зеркалим
 
     Vector2[] pos, prev, from;
     float[] length, angleOffset;
     float lastDt = 1f / 60f;
     float lastFacing = 1f;
+    float hangTimer;
+    Vector2 lastAnchorPos;
     ContactFilter2D filter;
     readonly Collider2D[] overlaps = new Collider2D[4];
     readonly RaycastHit2D[] rayHit = new RaycastHit2D[1];
@@ -99,16 +115,36 @@ public class TailBones : MonoBehaviour
     // Вызывайте после телепорта или респауна персонажа
     public void ResetChain()
     {
+        hangBlend = 0f;
+        hangTimer = 0f;
+        anchorSpeed = 0f;
+        lastAnchorPos = anchor.position;
         lastFacing = GetFacing();
         pos[0] = prev[0] = anchor.position;
         for (int i = 1; i < pos.Length; i++)
             pos[i] = prev[i] = pos[i - 1] + RestDir(i, lastFacing) * length[i];
     }
 
+    // Смена якоря, например на время катсцены
+    public void SetAnchor(Transform newAnchor)
+    {
+        if (newAnchor == null) return;
+        anchor = newAnchor;
+        if (pos != null) ResetChain();   // цепочка сразу встаёт к новому якорю, без рывка
+    }
+
     float GetFacing()
     {
         float f;
         if (facingSprite != null) f = facingSprite.flipX ? -1f : 1f;
+        else if (robustFacing)
+        {
+            // смотрим, есть ли в трансформе зеркалирование по X (Scale X = -1 или поворот по Y),
+            // а обычные повороты костей в анимации на результат не влияют
+            Vector2 r = anchor.TransformVector(Vector3.right);
+            Vector2 u = anchor.TransformVector(Vector3.up);
+            f = (r.x * u.y - r.y * u.x) >= 0f ? 1f : -1f;
+        }
         else f = anchor.TransformVector(Vector3.right).x >= 0f ? 1f : -1f;
         return invertFacing ? -f : f;
     }
@@ -125,14 +161,13 @@ public class TailBones : MonoBehaviour
         Vector2 g = gravity.sqrMagnitude > 0.0001f ? gravity.normalized : Vector2.down;
         float sign = Mathf.Sign(d.x * g.y - d.y * g.x);
         float angle = Mathf.Min(droopPerBone * i, Vector2.Angle(d, g));
-        return Rotate(d, sign * angle);
-    }
+        Vector2 r = Rotate(d, sign * angle);
 
-    public Vector2 WindAt(Vector2 p)
-    {
-        float n = Mathf.PerlinNoise(Time.time * windSpeed + p.x * 0.05f, p.y * 0.05f + 10f);
-        float gust = Mathf.Lerp(1f, n * 2f, windGustiness);
-        return windDirection.normalized * (windStrength * gust);
+        // когда герой висит без земли, поза покоя плавно становится «строго вниз»
+        if (hangBlend > 0f)
+            r = ((Vector2)Vector3.Slerp(r, g, hangBlend)).normalized;
+
+        return r;
     }
 
     void LateUpdate()
@@ -141,19 +176,33 @@ public class TailBones : MonoBehaviour
         if (Time.deltaTime <= 0f) return;
         float dt = Mathf.Clamp(Time.deltaTime, 0.0001f, 1f / 30f);
         float facing = GetFacing();
+        currentFacing = facing;
+        Vector2 a = anchor.position;
 
         // разворот: отражаем цепочку относительно якоря
         if (facing != lastFacing)
         {
-            float ax = anchor.position.x;
             for (int i = 0; i < pos.Length; i++)
             {
-                pos[i].x = 2f * ax - pos[i].x;
-                prev[i].x = 2f * ax - prev[i].x;
+                pos[i].x = 2f * a.x - pos[i].x;
+                prev[i].x = 2f * a.x - prev[i].x;
             }
             lastFacing = facing;
-            Flipped?.Invoke(ax);
+            lastAnchorPos = a;          // скачок якоря при развороте не считаем скоростью
+            Flipped?.Invoke(a.x);
         }
+
+        // скорость якоря (сглаженная)
+        float raw = ((a - lastAnchorPos) / dt).magnitude;
+        anchorSpeed = Mathf.Lerp(anchorSpeed, raw, 1f - Mathf.Exp(-dt * 10f));
+        lastAnchorPos = a;
+
+        // «висит»: нет земли под героем и он почти не двигается
+        isGrounded = collisionMask != 0 &&
+            Physics2D.Raycast(a, Vector2.down, groundCheckDistance, collisionMask).collider != null;
+        bool hanging = useHangPose && collisionMask != 0 && !isGrounded && anchorSpeed < hangMaxSpeed;
+        hangTimer = hanging ? hangTimer + dt : 0f;
+        hangBlend = Mathf.MoveTowards(hangBlend, hangTimer >= hangDelay ? 1f : 0f, dt / hangBlendTime);
 
         Simulate(dt, facing);
         lastDt = dt;
@@ -165,18 +214,17 @@ public class TailBones : MonoBehaviour
         int n = pos.Length;
         float damp = Mathf.Pow(damping, dt * 60f);
         float stiff = 1f - Mathf.Pow(1f - stiffness, dt * 60f);
+        stiff = Mathf.Min(0.6f, stiff * (1f + (returnBoost - 1f) * hangBlend));
         float timeRatio = dt / lastDt;
 
-        // 1. инерция, гравитация, ветер (кончик чувствует ветер сильнее корня)
+        // 1. инерция и гравитация
         for (int i = 1; i < n; i++)
         {
             from[i] = pos[i];
             Vector2 vel = (pos[i] - prev[i]) * (damp * timeRatio);
-            Vector2 wind = windInfluence > 0f
-    ? WindAt(pos[i]) * (windInfluence * i / (n - 1))
-    : Vector2.zero;
+            if (limitSpeed) vel = Vector2.ClampMagnitude(vel, maxSpeed * dt);
             prev[i] = pos[i];
-            pos[i] += vel + (gravity + wind) * dt * dt;
+            pos[i] += vel + gravity * dt * dt;
         }
         pos[0] = prev[0] = anchor.position;
 
@@ -199,6 +247,13 @@ public class TailBones : MonoBehaviour
                 float limit = i == 1 ? maxRootBend : maxBend;
                 float bend = Mathf.Clamp(Vector2.SignedAngle(refDir, dir), -limit, limit);
                 dir = Rotate(refDir, bend);
+
+                if (limitDeviation)
+                {
+                    Vector2 rest = RestDir(i, facing);
+                    float dev = Mathf.Clamp(Vector2.SignedAngle(rest, dir), -maxDeviation, maxDeviation);
+                    dir = Rotate(rest, dev);
+                }
 
                 pos[i] = pos[i - 1] + dir * length[i];
             }
@@ -237,7 +292,7 @@ public class TailBones : MonoBehaviour
                 pos[i] = closest + normal * (collisionRadius + 0.001f);
 
                 float into = Vector2.Dot(v0, normal);
-                if (into < 0f) v0 -= normal * into;            // убираем составляющую "в стену"
+                if (into < 0f) v0 -= normal * into;            // убираем составляющую «в стену»
                 prev[i] = pos[i] - v0 * (1f - friction);       // вдоль стены скользим с трением
             }
         }
@@ -270,5 +325,13 @@ public class TailBones : MonoBehaviour
             }
             prevAlpha = alpha;
         }
+    }
+
+    // линия проверки земли видна в Scene, когда хвост выделен
+    void OnDrawGizmosSelected()
+    {
+        if (anchor == null) return;
+        Gizmos.color = isGrounded ? Color.green : Color.cyan;
+        Gizmos.DrawLine(anchor.position, anchor.position + Vector3.down * groundCheckDistance);
     }
 }

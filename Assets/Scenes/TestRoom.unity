@@ -548,9 +548,157 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2421134668403731781, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.99980485
+      objectReference: {fileID: 0}
+    - target: {fileID: 2421134668403731781, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.01975719
+      objectReference: {fileID: 0}
+    - target: {fileID: 2421134668403731781, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -2.264
+      objectReference: {fileID: 0}
+    - target: {fileID: 4326925227481195592, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: damping
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4326925227481195592, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: maxAngle
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 4326925227481195592, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: stiffness
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 6003792437915123440, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: damping
+      value: 0.84
+      objectReference: {fileID: 0}
+    - target: {fileID: 6003792437915123440, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: maxBend
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 6003792437915123440, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: maxSpeed
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6003792437915123440, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: gravity.y
+      value: -8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6003792437915123440, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: hangDelay
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6003792437915123440, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: stiffness
+      value: 0.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 6003792437915123440, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: airDamping
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6003792437915123440, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: isGrounded
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6003792437915123440, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: limitSpeed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6003792437915123440, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: anchorSpeed
+      value: 5.94e-42
+      objectReference: {fileID: 0}
+    - target: {fileID: 6003792437915123440, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: airBlendTime
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6003792437915123440, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: facingSprite
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6003792437915123440, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: invertFacing
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6003792437915123440, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: maxDeviation
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 6003792437915123440, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: bendStiffness
+      value: 0.101
+      objectReference: {fileID: 0}
+    - target: {fileID: 6003792437915123440, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: currentFacing
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6003792437915123440, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: rootBendLimit
+      value: 108.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6003792437915123440, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: rootStiffness
+      value: 0.074
+      objectReference: {fileID: 0}
+    - target: {fileID: 6003792437915123440, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: limitDeviation
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6003792437915123440, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: collisionRadius
+      value: 0.08
+      objectReference: {fileID: 0}
+    - target: {fileID: 6003792437915123440, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: restDirection.y
+      value: -0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6003792437915123440, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: groundCheckDistance
+      value: 0.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 6446187854094882705, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: damping
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6446187854094882705, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: maxAngle
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 6446187854094882705, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: stiffness
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 7101113271903364659, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: damping
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7101113271903364659, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: maxAngle
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 7101113271903364659, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: stiffness
+      value: 0.15
+      objectReference: {fileID: 0}
     - target: {fileID: 7991681346662066804, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 8803429982586326664, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: damping
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8803429982586326664, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: maxAngle
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 8803429982586326664, guid: f06925b7428ba1a4f904f1bdb06b3347, type: 3}
+      propertyPath: stiffness
+      value: 0.15
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
