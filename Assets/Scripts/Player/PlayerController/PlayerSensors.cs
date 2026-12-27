@@ -9,6 +9,10 @@ namespace Game.Player
         private const float WidthFactor = 0.9f;
         private const float Skin = 0.05f;
         private const int CorrectionSteps = 5;
+        private const float DropDuration = 0.25f;
+
+        private readonly List<Collider2D> droppedPlatforms = new List<Collider2D>();
+        private float dropTimer;
 
         private readonly List<Collider2D> overlaps = new List<Collider2D>();
         private readonly RaycastHit2D[] hits = new RaycastHit2D[4];
@@ -26,10 +30,49 @@ namespace Game.Player
 
         public bool IsGrounded()
         {
+            var count = CastGround();
+
+            for (var i = 0; i < count; i++)
+                if (IsSupport(hits[i]))
+                    return true;
+
+            return false;
+        }
+
+        /*
+        public bool IsGrounded()
+        {
             var bounds = motor.Bounds;
             var center = new Vector2(bounds.center.x, bounds.min.y - config.groundCheckDistance * 0.5f);
             var size = new Vector2(bounds.size.x * WidthFactor, config.groundCheckDistance);
             return OverlapsSolid(center, size);
+        }
+        */
+
+        public bool TryDropThrough()
+        {
+            var count = CastGround();
+
+            for (var i = 0; i < count; i++)
+                if (IsSupport(hits[i]) && !IsOneWay(hits[i].collider))
+                    return false;
+
+            var dropped = false;
+
+            for (var i = 0; i < count; i++)
+            {
+                if (!IsSupport(hits[i]))
+                    continue;
+
+                motor.SetCollisionIgnored(hits[i].collider, true);
+                droppedPlatforms.Add(hits[i].collider);
+                dropped = true;
+            }
+
+            if (dropped)
+                dropTimer = DropDuration;
+
+            return dropped;
         }
 
         public bool CanStandAt(float centerX, float feetY)
@@ -153,11 +196,39 @@ namespace Game.Player
                    && grip.x <= climbable.Right + tolerance;
         }
 
+        /*
+        private bool OverlapsSolid(Vector2 center, Vector2 size)
+        {
+            var filter = CreateFilter(config.solidLayers, false);
+            var count = Physics2D.OverlapBox(center, size, 0f, filter, overlaps);
+
+            for (var i = 0; i < count; i++)
+                if (!IsOneWay(overlaps[i]))
+                    return true;
+
+            return false;
+        }
+        */
+
         private bool OverlapsSolid(Vector2 center, Vector2 size)
         {
             var filter = CreateFilter(config.solidLayers, false);
             return Physics2D.OverlapBox(center, size, 0f, filter, overlaps) > 0;
         }
+
+        /*
+        private bool HitsCeiling(Vector2 center, Vector2 size, float distance)
+        {
+            var filter = CreateFilter(config.solidLayers, false);
+            var count = Physics2D.BoxCast(center, size, 0f, Vector2.up, filter, hits, distance);
+
+            for (var i = 0; i < count; i++)
+                if (!IsOneWay(hits[i].collider))
+                    return true;
+
+            return false;
+        }
+        */
 
         private bool HitsCeiling(Vector2 center, Vector2 size, float distance)
         {
@@ -170,6 +241,70 @@ namespace Game.Player
             var filter = new ContactFilter2D { useTriggers = useTriggers };
             filter.SetLayerMask(mask);
             return filter;
+        }
+
+        private static bool IsOneWay(Collider2D collider)
+        {
+            return collider.usedByEffector && collider.TryGetComponent(out PlatformEffector2D _);
+        }
+
+        //
+        private void FixedUpdate()
+        {
+            IgnorePlatformsInsideBody();
+
+            if (droppedPlatforms.Count == 0)
+                return;
+
+            dropTimer -= Time.fixedDeltaTime;
+
+            if (dropTimer > 0f)
+                return;
+
+            for (var i = droppedPlatforms.Count - 1; i >= 0; i--)
+            {
+                if (motor.Collider.Distance(droppedPlatforms[i]).isOverlapped)
+                    continue;
+
+                motor.SetCollisionIgnored(droppedPlatforms[i], false);
+                droppedPlatforms.RemoveAt(i);
+            }
+        }
+
+        private int CastGround()
+        {
+            var filter = CreateFilter(config.solidLayers, false);
+            return motor.Collider.Cast(Vector2.down, filter, hits, config.groundCheckDistance);
+        }
+
+
+        private bool IsSupport(RaycastHit2D hit)
+        {
+            return !droppedPlatforms.Contains(hit.collider)
+                   && hit.normal.y > 0.5f
+                   && hit.point.y <= motor.Bounds.min.y + 0.15f;
+        }
+
+        private void IgnorePlatformsInsideBody()
+        {
+            var filter = CreateFilter(config.solidLayers, false);
+            var count = motor.Collider.Overlap(filter, overlaps);
+
+            for (var i = 0; i < count; i++)
+            {
+                var platform = overlaps[i];
+
+                if (!IsOneWay(platform) || droppedPlatforms.Contains(platform))
+                    continue;
+
+                var separation = motor.Collider.Distance(platform);
+
+                if (!separation.isOverlapped || separation.distance > -0.08f)
+                    continue;
+
+                motor.SetCollisionIgnored(platform, true);
+                droppedPlatforms.Add(platform);
+            }
         }
     }
 }

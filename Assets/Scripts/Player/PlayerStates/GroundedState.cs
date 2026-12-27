@@ -31,6 +31,14 @@ namespace Game.Player
             velocity.x = Mathf.MoveTowards(velocity.x, input * config.maxRunSpeed, rate * deltaTime);
             Context.Motor.Velocity = velocity;
 
+            if (Context.Input.DownPressed && Context.Sensors.TryDropThrough())
+            {
+                Context.CoyoteTimer = 0f;
+                Context.Motor.Velocity = new Vector2(velocity.x, -2f);
+                Context.StateMachine.ChangeState(Context.Air);
+                return;
+            }
+
             if (Context.Input.HasBufferedJump)
             {
                 Context.Jump(new Vector2(velocity.x, Context.JumpVelocity));
