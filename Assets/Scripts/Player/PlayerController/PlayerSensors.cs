@@ -14,6 +14,7 @@ namespace Game.Player
         private readonly List<Collider2D> droppedPlatforms = new List<Collider2D>();
         private float dropTimer;
 
+
         private readonly List<Collider2D> overlaps = new List<Collider2D>();
         private readonly RaycastHit2D[] hits = new RaycastHit2D[4];
 

@@ -11,6 +11,7 @@ namespace Game.Interaction
         [SerializeField] private Collider2D blocker;
         [SerializeField] private float unblockDelay = 0.3f;
         [SerializeField, Min(1)] private int requiredSignals = 1;
+        [SerializeField] private bool disableBlocker = true;
 
         private readonly HashSet<Object> signals = new HashSet<Object>();
         private Bounds closedBounds;
@@ -36,7 +37,7 @@ namespace Game.Interaction
         {
             Refresh();
 
-            if (!IsOpen || !blocker.enabled)
+            if (!disableBlocker || !IsOpen || !blocker.enabled)
                 return;
 
             unblockTimer -= Time.fixedDeltaTime;
