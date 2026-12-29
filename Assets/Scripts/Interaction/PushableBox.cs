@@ -7,13 +7,19 @@ namespace Game.Interaction
     public class PushableBox : MonoBehaviour
     {
         private const float SideTolerance = 0.1f;
+        private const float SupportDistance = 0.05f;
 
         [SerializeField] private float pushSpeed = 2.5f;
         [SerializeField] private float mass = 100f;
 
+        private readonly RaycastHit2D[] hits = new RaycastHit2D[8];
+
         private Rigidbody2D body;
         private BoxCollider2D box;
         private float pushDirection;
+        private float lastPushTime = float.NegativeInfinity;
+
+        private bool IsPushed => Time.fixedTime - lastPushTime <= Time.fixedDeltaTime * 1.5f;
 
         private void Awake()
         {
@@ -26,8 +32,31 @@ namespace Game.Interaction
 
         private void FixedUpdate()
         {
-            body.linearVelocity = new Vector2(pushDirection * pushSpeed, body.linearVelocity.y);
-            pushDirection = 0f;
+            body.linearVelocity = new Vector2(GetMoveSpeed(), body.linearVelocity.y);
+        }
+
+        private float GetMoveSpeed()
+        {
+            if (IsPushed)
+                return pushDirection * pushSpeed;
+
+            var count = box.Cast(Vector2.down, hits, SupportDistance);
+
+            for (var i = 0; i < count; i++)
+            {
+                if (!hits[i].collider.TryGetComponent(out PushableBox support))
+                    continue;
+
+                if (support.body.position.y >= body.position.y)
+                    continue;
+
+                var speed = support.GetMoveSpeed();
+
+                if (speed != 0f)
+                    return speed;
+            }
+
+            return 0f;
         }
 
         private void OnCollisionStay2D(Collision2D collision)
@@ -40,8 +69,11 @@ namespace Game.Interaction
 
             var direction = Mathf.Sign(body.position.x - collision.rigidbody.position.x);
 
-            if (player.HorizontalInput * direction > 0f)
-                pushDirection = direction;
+            if (player.HorizontalInput * direction <= 0f)
+                return;
+
+            pushDirection = direction;
+            lastPushTime = Time.fixedTime;
         }
     }
 }

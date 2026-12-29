@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Game.Player;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace Game.Interaction
 {
@@ -12,6 +13,7 @@ namespace Game.Interaction
         [SerializeField] private bool acceptsBoxes = true;
         [SerializeField] private bool acceptsPlayer;
         [SerializeField] private bool stayPressed;
+        [SerializeField] private UnityEvent onPressed = new UnityEvent();
 
         private readonly HashSet<Rigidbody2D> occupants = new HashSet<Rigidbody2D>();
 
@@ -34,6 +36,8 @@ namespace Game.Interaction
         {
             if (animator != null)
                 animator.SetBool(IsPressedId, pressed);
+            if (pressed)
+                onPressed.Invoke();
 
             SetTargets(pressed);
         }
