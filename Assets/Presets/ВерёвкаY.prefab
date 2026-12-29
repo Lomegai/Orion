@@ -153,7 +153,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Climbing.Climbable
   orientation: 0
-  allowStandingOnTop: 0
+  allowStandingOnTop: 1
 --- !u!1 &8114271420190626609
 GameObject:
   m_ObjectHideFlags: 0
