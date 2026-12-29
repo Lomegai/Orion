@@ -32,7 +32,7 @@ MonoBehaviour:
   horizontalClimbSpeed: 4.5
   snapSpeed: 12
   gripHeight: 1.66
-  grabTolerance: 1.6
+  grabTolerance: 1.2
   bottomEdgeHoldTime: 0.4
   regrabDelay: 0.17
   climbJumpVelocity: {x: 8, y: 12}
